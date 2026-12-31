@@ -1,10 +1,138 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <title>My Site</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى رقية</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #0f1117;
+      color: #f4f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #181b24;
+      border: 1px solid #2a2f3d;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    .step { display: none; animation: fadeIn 0.25s ease; }
+    .step.active { display: block; }
+    h1, h2 {
+      margin: 0 0 18px;
+      font-size: 1.45rem;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+    .sub {
+      margin: 0 0 22px;
+      font-size: 1.15rem;
+      color: #d6dae5;
+      line-height: 1.7;
+    }
+    .btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+    button {
+      flex: 1;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .primary { background: #e11d48; color: #fff; }
+    .secondary { background: #2a2f3d; color: #f4f5f7; }
+    .msg-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #222634;
+      border: 1px solid #353b4e;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #ffe4ea;
+      text-align: right;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
-  <h1>Hello World</h1>
+  <div class="card">
+    <!-- 1 -->
+    <div class="step active" id="step1">
+      <h1>أهلاً رقية شلونج</h1>
+      <div class="btns">
+        <button class="primary" onclick="goStep('step2')">أهلاً بخير أني ، منو أنت؟</button>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="step" id="step2">
+      <h2>أني حبيبج إبراهيم</h2>
+      <div class="btns">
+        <button class="primary" onclick="goStep('step3')">أهلاً حبيبي</button>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="step" id="step3">
+      <h2>أنتِ تحبيني لو لا؟</h2>
+      <div class="btns row">
+        <button class="primary" onclick="goStep('stepYes')">إي</button>
+        <button class="secondary" onclick="goStep('stepNo')">لا</button>
+      </div>
+    </div>
+
+    <!-- خيار إي -->
+    <div class="step" id="stepYes">
+      <h2>متأكدة؟</h2>
+      <div class="msg-box" id="customMessage">
+        رقية اني ما ادري شلون وصل حبي الج لهالدرجة بس حرفيا انتِ بكلشي ببالي حتى من اكون مشغول ومن احاول افكر بشي ثاني ارجع الج انتِ صرتي جزء من يومي ومن تفكيري ومن كل تفاصيل حياتي احب اسمع صوتج واحب سوالفج واحب حتى اتفه الاشياء الي تسويها احب اعرف شنو صار بيومج وشنو ضحكج وشنو ضايقج واحب وجودج حتى لو ما نحجي اني مهووس بيج وبكلشي يخصج مو مجرد حب عابر اني كل يوم اكتشف اني متعلق بيج اكثر من اليوم القبله ووالله ما اشبع منج ولا من سوالفج ولا من وجودج احبج رقية احبج بطريقة ما اعرف اوصفها حتى لو اكتب الج من هسه لباجر ما اوفيج حقج
+      </div>
+      <div class="btns">
+        <button class="secondary" onclick="goStep('step1')">إعادة من البداية</button>
+      </div>
+    </div>
+
+    <!-- خيار لا -->
+    <div class="step" id="stepNo">
+      <p class="sub">إبراهيم زعل منج</p>
+      <div class="btns">
+        <button class="secondary" onclick="goStep('step3')">ارجعي جاوبي</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function goStep(id) {
+      document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
 </body>
 </html>
